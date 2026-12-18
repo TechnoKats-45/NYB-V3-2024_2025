@@ -43,7 +43,7 @@ void GalaxySwirl_loop(SPIController& spiController) {
             float angle = atan2(dy, dx) + swirlAngle;
 
             // Calculate the brightness based on distance
-            float brightness = max(0.0, SwirlRadius - distance) / SwirlRadius;
+            float brightness = max(0.0f, SwirlRadius - distance) / SwirlRadius;
 
             // Assign colors based on the angle
             uint8_t red = (sin(angle) + 1) * 127 * brightness;

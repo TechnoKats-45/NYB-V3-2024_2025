@@ -54,7 +54,7 @@ void AuroraEffect_loop(SPIController& spiController) {
             for (int c = 0; c < 3; c++) {
                 ledBuffer[ledNumber][c] = AuroraColors[colorIndex][c] * (1.0 - intensity)
                     + AuroraColors[nextColorIndex][c] * intensity;
-                ledBuffer[ledNumber][c] = min(ledBuffer[ledNumber][c] * AuroraIntensity, 255.0f);
+                ledBuffer[ledNumber][c] = min(ledBuffer[ledNumber][c] * AuroraIntensity, 255.0);
             }
         }
     }

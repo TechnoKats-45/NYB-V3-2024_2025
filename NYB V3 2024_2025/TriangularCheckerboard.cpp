@@ -12,7 +12,6 @@
 #define ColorCycleSpeed 0.02  // Rate of color cycling
 
 static float rotationAngle = 0; // Current rotation angle
-static float rotationAngle = 0; // Current rotation angle
 static float centerX = 0.0f;    // Center x-coordinate of the triangle
 static float centerY = 0.0f;    // Center y-coordinate of the triangle
 

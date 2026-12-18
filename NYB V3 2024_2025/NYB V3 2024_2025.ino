@@ -65,6 +65,9 @@ SPIController spiController;
 bool modeChanged = false;  // Flag to indicate if the mode has changed at least once
 const unsigned long timeout = 100;      // Timeout in milliseconds
 
+#ifdef ARDUINO_ARCH_ESP32
+SET_LOOP_TASK_STACK_SIZE(16384);
+#else
 extern "C" char* sbrk(int incr);
 
 // Function to estimate free memory
@@ -74,10 +77,18 @@ int freeMemory() {
     return &stackTop - heapEnd;
 }
 
+#endif
+
 void setup()
 {
     spiController.begin();
+#ifdef ARDUINO_ARCH_ESP32
+    Serial1.begin(115200, SERIAL_8N1, RX, TX);
+    // LaserSweep resets on every boot, so no flash commit is needed.
+    EEPROM.begin(1);
+#else
     Serial1.begin(115200);
+#endif
 	EEPROM.write(0, 0);  // Reset the color index to red on startup
 
     #ifdef DEBUGSERIAL
@@ -151,8 +162,12 @@ void loop()
 
     loopPattern();
 
+#ifdef ARDUINO_ARCH_ESP32
+    delay(1);  // Let the single-core C3 idle task run between frames.
+#else
     Serial.print("Free memory: ");
     Serial.println(freeMemory());
+#endif
 }
 
 void setupPattern()

@@ -5,7 +5,7 @@
 #define GLOBALS_H
 
 // Declare global variables using extern
-extern int NUM_LEDS;
+constexpr int NUM_LEDS = 475; // Fixed size for animation buffers
 extern int MAX_BRIGHTNESS;
 
 #endif // GLOBALS_H
